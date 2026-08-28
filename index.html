@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CreaMate.ai — 4 Unique UI Frontend Design Directions</title>
+  <meta name="description" content="Explore 4 distinct UI frontend design directions for CreaMate.ai: The Private Edit, KOL Cinema, Creator Pop, and Living Archive.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Outfit:wght@300;400;500;600;700;800&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #090b10;
+      --bg-card: #12151e;
+      --bg-card-hover: #181d2a;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-bright: rgba(255, 255, 255, 0.2);
+      --text: #f0f2f8;
+      --text-muted: #9aa2b5;
+      --text-dim: #60687c;
+      --accent: #6366f1;
+      --accent-glow: rgba(99, 102, 241, 0.25);
+      
+      --color-edit: #b99568;
+      --color-film: #e63946;
+      --color-pop: #ff3dad;
+      --color-archive: #526b55;
+      --color-archive-rust: #a65537;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      line-height: 1.6;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* Ambient Background Glow */
+    .ambient-glow {
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      pointer-events: none;
+      z-index: 0;
+      background: 
+        radial-gradient(circle at 20% 15%, rgba(99, 102, 241, 0.12) 0%, transparent 45%),
+        radial-gradient(circle at 80% 25%, rgba(255, 61, 173, 0.10) 0%, transparent 45%),
+        radial-gradient(circle at 50% 75%, rgba(185, 149, 104, 0.08) 0%, transparent 50%);
+    }
+
+    .container {
+      max-width: 1340px;
+      margin: 0 auto;
+      padding: 0 24px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Header & Nav */
+    header.site-header {
+      padding: 24px 0;
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(12px);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(9, 11, 16, 0.85);
+    }
+    .header-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .logo-group {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-decoration: none;
+      color: inherit;
+    }
+    .logo-badge {
+      width: 38px;
+      height: 38px;
+      background: linear-gradient(135deg, #6366f1, #ec4899);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 20px;
+      color: #fff;
+      box-shadow: 0 0 20px rgba(99, 102, 241, 0.4);
+    }
+    .logo-text {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .logo-text span {
+      background: linear-gradient(90deg, #818cf8, #f472b6);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+    .nav-link {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+    .nav-link:hover { color: #fff; }
+    .gh-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--border-bright);
+      color: #fff;
+      padding: 8px 16px;
+      border-radius: 99px;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.25s;
+    }
+    .gh-btn:hover {
+      background: rgba(255, 255, 255, 0.16);
+      transform: translateY(-1px);
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 80px 0 60px;
+      text-align: center;
+    }
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 16px;
+      background: rgba(99, 102, 241, 0.1);
+      border: 1px solid rgba(99, 102, 241, 0.3);
+      border-radius: 99px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #a5b4fc;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 24px;
+    }
+    .hero-eyebrow i {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #4ade80;
+      box-shadow: 0 0 8px #4ade80;
+    }
+    .hero h1 {
+      font-size: clamp(38px, 5.5vw, 68px);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      margin-bottom: 20px;
+    }
+    .hero h1 .gradient-text {
+      background: linear-gradient(135deg, #ffffff 30%, #94a3b8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero p {
+      max-width: 780px;
+      margin: 0 auto 36px;
+      font-size: clamp(16px, 1.8vw, 19px);
+      color: var(--text-muted);
+      font-weight: 400;
+    }
+    .hero-actions {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 48px;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #6366f1, #4f46e5);
+      color: #fff;
+      padding: 14px 28px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 15px;
+      text-decoration: none;
+      box-shadow: 0 8px 24px var(--accent-glow);
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 30px rgba(99, 102, 241, 0.4);
+    }
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-bright);
+      color: #fff;
+      padding: 14px 28px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 15px;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(255, 255, 255, 0.3);
+    }
+
+    /* Stats Bar */
+    .stats-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      max-width: 960px;
+      margin: 0 auto 60px;
+    }
+    .stat-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      padding: 18px 20px;
+      border-radius: 16px;
+      text-align: left;
+    }
+    .stat-card b {
+      display: block;
+      font-size: 24px;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 2px;
+    }
+    .stat-card span {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    /* Section Title */
+    .section-header {
+      margin-bottom: 40px;
+      text-align: center;
+    }
+    .section-header h2 {
+      font-size: 32px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+    }
+    .section-header p {
+      color: var(--text-muted);
+      font-size: 16px;
+      max-width: 620px;
+      margin: 0 auto;
+    }
+
+    /* Interactive Live Device Previewer */
+    .interactive-stage {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 24px;
+      margin-bottom: 80px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+    }
+    .stage-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 20px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+    .theme-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid transparent;
+      color: var(--text-muted);
+      padding: 10px 18px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.2s;
+    }
+    .tab-btn i {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+    .tab-btn[data-theme="edit"] i { background: var(--color-edit); }
+    .tab-btn[data-theme="film"] i { background: var(--color-film); }
+    .tab-btn[data-theme="pop"] i { background: var(--color-pop); }
+    .tab-btn[data-theme="archive"] i { background: var(--color-archive-rust); }
+    
+    .tab-btn:hover {
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+    }
+    .tab-btn.active {
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      border-color: var(--border-bright);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    }
+
+    .viewport-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .device-btn {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .device-btn.active, .device-btn:hover {
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+    }
+    .open-direct-btn {
+      background: #6366f1;
+      color: #fff;
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s;
+    }
+    .open-direct-btn:hover {
+      background: #4f46e5;
+    }
+
+    /* Device Mockup Frame */
+    .preview-frame-wrapper {
+      background: #000;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      transition: max-width 0.4s ease;
+      margin: 0 auto;
+      width: 100%;
+      height: 720px;
+      position: relative;
+    }
+    .preview-frame-wrapper.desktop { max-width: 100%; }
+    .preview-frame-wrapper.tablet { max-width: 768px; }
+    .preview-frame-wrapper.mobile { max-width: 390px; }
+
+    .preview-iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      background: #fff;
+    }
+
+    /* 4 Design Cards Grid */
+    .designs-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 32px;
+      margin-bottom: 80px;
+    }
+    .design-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      position: relative;
+    }
+    .design-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--border-bright);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+    }
+    .card-cover {
+      position: relative;
+      height: 280px;
+      overflow: hidden;
+      background: #000;
+    }
+    .card-cover img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      transition: transform 0.6s ease;
+    }
+    .design-card:hover .card-cover img {
+      transform: scale(1.04);
+    }
+    .card-badge {
+      position: absolute;
+      top: 16px;
+      left: 16px;
+      padding: 6px 14px;
+      border-radius: 99px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      backdrop-filter: blur(8px);
+      z-index: 2;
+    }
+    .badge-edit { background: rgba(185, 149, 104, 0.9); color: #15120f; }
+    .badge-film { background: rgba(230, 57, 70, 0.9); color: #fff; }
+    .badge-pop { background: rgba(255, 61, 173, 0.9); color: #17131c; }
+    .badge-archive { background: rgba(166, 85, 55, 0.9); color: #fff; }
+
+    .card-body {
+      padding: 28px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+    .card-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 12px;
+    }
+    .card-title {
+      font-size: 24px;
+      font-weight: 700;
+      color: #fff;
+    }
+    .card-subtitle {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+    .card-desc {
+      font-size: 14px;
+      color: var(--text-dim);
+      margin-bottom: 20px;
+      line-height: 1.6;
+    }
+
+    /* Design Specs Tags */
+    .specs-group {
+      margin-bottom: 24px;
+      display: grid;
+      gap: 12px;
+      background: rgba(255, 255, 255, 0.02);
+      padding: 16px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.04);
+    }
+    .spec-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+    }
+    .spec-label { color: var(--text-dim); font-weight: 500; }
+    .spec-val { color: var(--text); font-weight: 600; }
+    
+    .palette-dots {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+    .color-dot {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .card-actions {
+      margin-top: auto;
+      display: flex;
+      gap: 12px;
+    }
+    .btn-card-launch {
+      flex: 1;
+      text-align: center;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--border-bright);
+      color: #fff;
+      padding: 12px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+    .btn-card-launch:hover {
+      background: #fff;
+      color: #000;
+    }
+
+    /* Master Showcase Section */
+    .showcase-banner-section {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 36px;
+      margin-bottom: 80px;
+      text-align: center;
+    }
+    .showcase-img-wrap {
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--border-bright);
+      margin-top: 24px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6);
+    }
+    .showcase-img-wrap img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Comparison Table */
+    .comparison-section {
+      margin-bottom: 80px;
+    }
+    .table-container {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      overflow-x: auto;
+    }
+    table.comp-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 14px;
+    }
+    table.comp-table th, table.comp-table td {
+      padding: 18px 24px;
+      border-bottom: 1px solid var(--border);
+    }
+    table.comp-table th {
+      background: rgba(255, 255, 255, 0.03);
+      color: #fff;
+      font-weight: 600;
+    }
+    table.comp-table tr:last-child td { border-bottom: none; }
+    table.comp-table tr:hover td {
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    /* Footer */
+    footer.site-footer {
+      border-top: 1px solid var(--border);
+      padding: 60px 0 40px;
+      text-align: center;
+      color: var(--text-dim);
+      font-size: 14px;
+    }
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+    .footer-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .footer-links a:hover { color: #fff; }
+
+    @media (max-width: 992px) {
+      .designs-grid { grid-template-columns: 1fr; }
+      .stats-bar { grid-template-columns: repeat(2, 1fr); }
+      .preview-frame-wrapper { height: 550px; }
+    }
+    @media (max-width: 600px) {
+      .stats-bar { grid-template-columns: 1fr; }
+      .preview-frame-wrapper { height: 480px; }
+      .stage-controls { flex-direction: column; align-items: stretch; }
+      .viewport-actions { justify-content: space-between; }
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient-glow"></div>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo-group">
+        <div class="logo-badge">C</div>
+        <div class="logo-text">CreaMate<span>.ai</span></div>
+      </a>
+      <div class="nav-links">
+        <a href="#previewer" class="nav-link">Live Switcher</a>
+        <a href="#designs" class="nav-link">4 Design Worlds</a>
+        <a href="#comparison" class="nav-link">Comparison Matrix</a>
+        <a href="https://github.com/ncm233/creamate-ai-ui" target="_blank" class="gh-btn">
+          <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+          GitHub
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="hero-eyebrow">
+        <i></i> 4 Visual Directions · 1 Unified Engine
+      </div>
+      <h1>
+        <span class="gradient-text">CreaMate.ai Design Suite</span><br>
+        4 种差异化创作者品牌视觉探索
+      </h1>
+      <p>
+        针对短视频与商业变现创作者（TikTok, Instagram, YouTube），基于统一的技术内核与全套交互逻辑，打造 4 种截然不同定位的顶级设计方案：奢华高定杂志、电影暗房经纪台、多巴胺波普新粗野、以及人文长青档案室。
+      </p>
+      <div class="hero-actions">
+        <a href="#previewer" class="btn-primary">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+          体验实时交互切换
+        </a>
+        <a href="#designs" class="btn-secondary">查看 4 套方案详情</a>
+      </div>
+
+      <!-- Stats -->
+      <div class="stats-bar">
+        <div class="stat-card">
+          <b>4 款独立主题</b>
+          <span>自适应高阶设计语言</span>
+        </div>
+        <div class="stat-card">
+          <b>1 套统一内核</b>
+          <span>SEO Schema + 完整交互</span>
+        </div>
+        <div class="stat-card">
+          <b>4 款实用工具</b>
+          <span>计时器 / 安全区 / 报价测算</span>
+        </div>
+        <div class="stat-card">
+          <b>100% 响应式</b>
+          <span>移动端与桌面端自适应</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Live Switcher & Frame -->
+    <section id="previewer" class="interactive-stage">
+      <div class="stage-controls">
+        <div class="theme-tabs" role="tablist">
+          <button class="tab-btn active" data-theme="edit" data-src="private-edit-v2.html" role="tab">
+            <i></i> 01. The Private Edit (高定奢华)
+          </button>
+          <button class="tab-btn" data-theme="film" data-src="film-agency.html" role="tab">
+            <i></i> 02. KOL Cinema (电影经纪台)
+          </button>
+          <button class="tab-btn" data-theme="pop" data-src="paper-pop.html" role="tab">
+            <i></i> 03. Creator Pop (多巴胺波普)
+          </button>
+          <button class="tab-btn" data-theme="archive" data-src="living-archive.html" role="tab">
+            <i></i> 04. Living Archive (长青档案室)
+          </button>
+        </div>
+
+        <div class="viewport-actions">
+          <button class="device-btn active" data-device="desktop">Desktop</button>
+          <button class="device-btn" data-device="tablet">Tablet</button>
+          <button class="device-btn" data-device="mobile">Mobile</button>
+          <a id="open-standalone-link" href="private-edit-v2.html" target="_blank" class="open-direct-btn">
+            全屏打开独立页面 ↗
+          </a>
+        </div>
+      </div>
+
+      <div class="preview-frame-wrapper desktop" id="preview-wrapper">
+        <iframe id="preview-frame" class="preview-iframe" src="private-edit-v2.html" title="CreaMate UI Live Demo"></iframe>
+      </div>
+    </section>
+
+    <!-- 4 Design Directions Grid -->
+    <section id="designs" style="padding-top: 40px;">
+      <div class="section-header">
+        <h2>4 套视觉方案深度拆解</h2>
+        <p>每一套方案均具备独立的美学原则、色彩系统、字体组合、进场动效与适用客群定位。</p>
+      </div>
+
+      <div class="designs-grid">
+        <!-- 01. The Private Edit -->
+        <article class="design-card">
+          <div class="card-cover">
+            <span class="card-badge badge-edit">01 · The Private Edit</span>
+            <img src="previews/private-edit-hero.png" alt="The Private Edit Preview" loading="lazy">
+          </div>
+          <div class="card-body">
+            <div class="card-header-row">
+              <h3 class="card-title">The Private Edit</h3>
+              <div class="palette-dots">
+                <span class="color-dot" style="background:#15120f;" title="Obsidian #15120f"></span>
+                <span class="color-dot" style="background:#b99568;" title="Brass Gold #b99568"></span>
+                <span class="color-dot" style="background:#eee7dc;" title="Bone White #eee7dc"></span>
+              </div>
+            </div>
+            <p class="card-subtitle">AI Creator Business Suite · 高定杂志奢华风</p>
+            <p class="card-desc">面向具备中高商业价值（10K-100K 粉丝）、追求品牌调性与高客单价商单合作的独立创作者。以古典高对比度衬线、金铜色流光与沉稳浓缩咖啡黑呈现极具仪式感的工作台。</p>
+            
+            <div class="specs-group">
+              <div class="spec-item">
+                <span class="spec-label">核心 Slogan</span>
+                <span class="spec-val">YOUR WORK. WORTH MORE.</span>
+              </div>
+              <div class="spec-item">
+                <span class="spec-label">主力字体</span>
+                <span class="spec-val">Cormorant Garamond + Space Mono</span>
+              </div>
+              <div class="spec-item">
+                <span class="spec-label">英雄区视觉</span>
+                <span class="spec-val">静物摄影工作台 + 实时商业数据卡</span>
+              </div>
+            </div>
+
+            <div class="card-actions">
+              <a href="private-edit-v2.html" class="btn-card-launch" target="_blank">查看独立页面 ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 02. KOL Cinema -->
+        <article class="design-card">
+          <div class="card-cover">
+            <span class="card-badge badge-film">02 · KOL Cinema</span>
+            <img src="previews/film-agency-hero.png" alt="KOL Cinema Preview" loading="lazy">
+          </div>
+          <div class="card-body">
+            <div class="card-header-row">
+              <h3 class="card-title">KOL Cinema</h3>
+              <div class="palette-dots">
+                <span class="color-dot" style="background:#07090c;" title="Pure Black #07090c"></span>
+                <span class="color-dot" style="background:#f1f2f2;" title="Silver #f1f2f2"></span>
+                <span class="color-dot" style="background:#b93832;" title="Film Red #b93832"></span>
+              </div>
+            </div>
+            <p class="card-subtitle">AI KOL Talent Platform · 电影质感经纪台</p>
+            <p class="card-desc">将创作者包装为顶级电影时尚广告面孔，主打“被品牌高规格预订签约”。全幅循环动态时尚视频、胶片放映机扫光、视口动态时间码与滚动字幕条。</p>
+            
+            <div class="specs-group">
+              <div class="spec-item">
+                <span class="spec-label">核心 Slogan</span>
+                <span class="spec-val">BUILT TO BE BOOKED.</span>
+              </div>
+              <div class="spec-item">
+                <span class="spec-label">主力字体</span>
+                <span class="spec-val">Bebas Neue + Cormorant + Space Mono</span>
+              </div>
+              <div class="spec-item">
+                <span class="spec-label">英雄区视觉</span>
+                <span class="spec-val">全屏循环高清视频 + HUD 时间码</span>
+              </div>
+            </div>
+
+            <div class="card-actions">
+              <a href="film-agency.html" class="btn-card-launch" target="_blank">查看独立页面 ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 03. Creator Pop -->
+        <article class="design-card">
+          <div class="card-cover">
+            <span class="card-badge badge-pop">03 · Creator Pop</span>
+            <img src="previews/paper-pop-hero.png" alt="Creator Pop Preview" loading="lazy">
+          </div>
+          <div class="card-body">
+            <div class="card-header-row">
+              <h3 class="card-title">Creator Pop</h3>
+              <div class="palette-dots">
+                <span class="color-dot" style="background:#eaff4d;" title="Acid Yellow #eaff4d"></span>
+                <span class="color-dot" style="background:#ff3dad;" title="Pink #ff3dad"></span>
+                <span class="color-dot" style="background:#603cff;" title="Purple #603cff"></span>
+                <span class="color-dot" style="background:#17131c;" title="Ink Black #17131c"></span>
+              </div>
+            </div>
+            <p class="card-subtitle">AI Creator Co-Pilot · 多巴胺新粗野波普</p>
+            <p class="card-desc">面向年轻、高频更新的短视频爆款创作者。采用高饱和新粗野主义（Neo-Brutalism），带有硬阴影、倾斜拼贴贴纸、鼠标视差物理悬浮与动态跑马灯。</p>
+            
+            <div class="specs-group">
+              <div class="spec-item">
+                <span class="spec-label">核心 Slogan</span>
+                <span class="spec-val">MAKE NOISE. GET PAID.</span>
+              </div>
+              <div class="spec-item">
+                <span class="spec-label">主力字体</span>
+                <span class="spec-val">Bricolage Grotesque + Archivo Black</span>
+              </div>
+              <div class="spec-item">
+                <span class="spec-label">英雄区视觉</span>
+                <span class="spec-val">波普工作室拼贴 + 视差悬浮勋章</span>
+              </div>
+            </div>
+
+            <div class="card-actions">
+              <a href="paper-pop.html" class="btn-card-launch" target="_blank">查看独立页面 ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 04. Living Archive -->
+        <article class="design-card">
+          <div class="card-cover">
+            <span class="card-badge badge-archive">04 · Living Archive</span>
+            <img src="previews/living-archive-hero.png" alt="Living Archive Preview" loading="lazy">
+          </div>
+          <div class="card-body">
+            <div class="card-header-row">
+              <h3 class="card-title">Living Archive</h3>
+              <div class="palette-dots">
+                <span class="color-dot" style="background:#20332a;" title="Pine Green #20332a"></span>
+                <span class="color-dot" style="background:#a65537;" title="Terracotta #a65537"></span>
+                <span class="color-dot" style="background:#e9e5da;" title="Parchment #e9e5da"></span>
+              </div>
+            </div>
+            <p class="card-subtitle">AI Creator Workspace · 人文长青档案室</p>
+            <p class="card-desc">强调“作品沉淀与长久复利”，让创作者的所有历史内容转化为永不失效的活态商业档案。古典拱形画框构图、复古松绿与陶土配色、开场对开幕帘动效。</p>
+            
+            <div class="specs-group">
+              <div class="spec-item">
+                <span class="spec-label">核心 Slogan</span>
+                <span class="spec-val">YOUR WORK. ON RECORD.</span>
+              </div>
+              <div class="spec-item">
+                <span class="spec-label">主力字体</span>
+                <span class="spec-val">Cormorant Garamond + Space Mono</span>
+              </div>
+              <div class="spec-item">
+                <span class="spec-label">英雄区视觉</span>
+                <span class="spec-val">拱形窗格艺术摄影 + 档案印章码</span>
+              </div>
+            </div>
+
+            <div class="card-actions">
+              <a href="living-archive.html" class="btn-card-launch" target="_blank">查看独立页面 ↗</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Master Showcase Image -->
+    <section class="showcase-banner-section">
+      <div class="section-header" style="margin-bottom: 20px;">
+        <h2>横向全景对比大图看板</h2>
+        <p>2x 视网膜高清多维对比，清晰呈现 4 套方案在调色、字重、层次与情绪价值上的差异。</p>
+      </div>
+      <div class="showcase-img-wrap">
+        <img src="previews/ui-comparison-showcase.png" alt="CreaMate 4 UI Directions Showcase Grid" loading="lazy">
+      </div>
+    </section>
+
+    <!-- Comparison Matrix -->
+    <section id="comparison" class="comparison-section">
+      <div class="section-header">
+        <h2>设计系统对比矩阵</h2>
+        <p>全方位对比 4 款方案的核心维度设计决策</p>
+      </div>
+      <div class="table-container">
+        <table class="comp-table">
+          <thead>
+            <tr>
+              <th>维度 / 方案</th>
+              <th>The Private Edit</th>
+              <th>KOL Cinema</th>
+              <th>Creator Pop</th>
+              <th>Living Archive</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>品牌基调</strong></td>
+              <td>奢华、私密、高客单价</td>
+              <td>前卫、电影感、时尚模特</td>
+              <td>高能、年轻、多巴胺、极速</td>
+              <td>沉稳、知识沉淀、长青档案</td>
+            </tr>
+            <tr>
+              <td><strong>主色调</strong></td>
+              <td>浓缩咖啡黑 + 古董黄铜金</td>
+              <td>极黑 + 胶片银 + 暗房绯红</td>
+              <td>柠檬酸黄 + 荧光粉 + 洋紫</td>
+              <td>深松绿 + 陶土铁锈红 + 羊皮纸</td>
+            </tr>
+            <tr>
+              <td><strong>标题字体</strong></td>
+              <td>Cormorant Garamond (衬线)</td>
+              <td>Bebas Neue (粗浓缩大字)</td>
+              <td>Bricolage Grotesque (黑体)</td>
+              <td>Cormorant Garamond (衬线)</td>
+            </tr>
+            <tr>
+              <td><strong>英雄区焦点</strong></td>
+              <td>静物摄影工作台 + 数据卡</td>
+              <td>全屏循环视频 + HUD 取景框</td>
+              <td>波普剪贴画 + 视差悬浮勋章</td>
+              <td>拱形窗格艺术画 + 档案印章</td>
+            </tr>
+            <tr>
+              <td><strong>开场进场动画</strong></td>
+              <td>杂志对页翻折流光 (1.55s)</td>
+              <td>电影快门胶片闪烁 (1.12s)</td>
+              <td>波普撞色圆形膨胀 (1.45s)</td>
+              <td>上下双向对开档案幕帘 (1.9s)</td>
+            </tr>
+            <tr>
+              <td><strong>目标创作者</strong></td>
+              <td>美妆 / 生活方式高定创作者</td>
+              <td>时尚 / 广告签约模特与 KOL</td>
+              <td>TikTok 短视频日常高频创作者</td>
+              <td>深度长视频 / 纪录片 / 知识博主</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-links">
+        <a href="index.html">首页 (Hub)</a>
+        <a href="private-edit-v2.html" target="_blank">The Private Edit</a>
+        <a href="film-agency.html" target="_blank">KOL Cinema</a>
+        <a href="paper-pop.html" target="_blank">Creator Pop</a>
+        <a href="living-archive.html" target="_blank">Living Archive</a>
+        <a href="https://github.com/ncm233/creamate-ai-ui" target="_blank">GitHub 仓库</a>
+      </div>
+      <p>© 2026 CreaMate.ai Frontend Showcase. Built with high-fidelity Web Standards.</p>
+    </div>
+  </footer>
+
+  <script>
+    // Tab switching for interactive previewer
+    const tabs = document.querySelectorAll('.tab-btn');
+    const iframe = document.getElementById('preview-frame');
+    const wrapper = document.getElementById('preview-wrapper');
+    const directLink = document.getElementById('open-standalone-link');
+
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        tabs.forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        const src = tab.dataset.src;
+        iframe.src = src;
+        directLink.href = src;
+      });
+    });
+
+    // Device viewport toggles
+    const deviceBtns = document.querySelectorAll('.device-btn');
+    deviceBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        deviceBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const device = btn.dataset.device;
+        wrapper.className = `preview-frame-wrapper ${device}`;
+      });
+    });
+  </script>
+</body>
+</html>
