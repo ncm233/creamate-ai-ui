@@ -2,7 +2,7 @@
 
 > **CreaMate.ai** 创作者全流程 AI 工作台 · 4 套差异化高阶前端视觉系统探索与交互原型展示。
 
-[![Live Demo](https://img.shields.io/badge/Live%20Demo-Online%20Showcase-6366f1?style=for-the-badge&logo=vercel)](https://creamate-ui-showcase.netlify.app/)
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-GitHub%20Pages-6366f1?style=for-the-badge&logo=github)](https://ncm233.github.io/creamate-ai-ui/)
 [![GitHub Repo](https://img.shields.io/badge/GitHub-Repository-181717?style=for-the-badge&logo=github)](https://github.com/ncm233/creamate-ai-ui)
 
 ---
@@ -11,13 +11,11 @@
 
 | 页面 / 方案 | 在线直达链接 | 核心设计风格与调性 |
 | :--- | :--- | :--- |
-| **🏛️ 4合1 交互式门户 (Hub)** | [👉 打开主站演示](https://creamate-ui-showcase.netlify.app/index.html) | 集成实时自适应视口切换、横向对比大图看板与方案拆解 |
-| **01. The Private Edit** | [👉 打开独立演示](https://creamate-ui-showcase.netlify.app/private-edit-v2.html) | 奢华高定杂志风 · 浓缩咖啡黑 / 古董黄铜金 / 优雅衬线 |
-| **02. KOL Cinema** | [👉 打开独立演示](https://creamate-ui-showcase.netlify.app/film-agency.html) | 电影质感经纪台 · 极黑底色 / 暗房绯红 / 全幅循环视频 HUD |
-| **03. Creator Pop** | [👉 打开独立演示](https://creamate-ui-showcase.netlify.app/paper-pop.html) | 多巴胺波普新粗野 · 柠檬酸黄 / 电光粉 / 视差悬浮徽章 |
-| **04. Living Archive** | [👉 打开独立演示](https://creamate-ui-showcase.netlify.app/living-archive.html) | 人文长青档案室 · 深松绿 / 陶土铁锈红 / 拱形艺术画框 |
-
-*(备用 GitHub Pages 地址: `https://ncm233.github.io/creamate-ai-ui/`)*
+| **🏛️ 4合1 交互式门户 (Hub)** | [👉 打开主站演示](https://ncm233.github.io/creamate-ai-ui/index.html) | 集成实时自适应视口切换、横向对比大图看板与方案拆解 |
+| **01. The Private Edit** | [👉 打开独立演示](https://ncm233.github.io/creamate-ai-ui/private-edit-v2.html) | 奢华高定杂志风 · 浓缩咖啡黑 / 古董黄铜金 / 优雅衬线 |
+| **02. KOL Cinema** | [👉 打开独立演示](https://ncm233.github.io/creamate-ai-ui/film-agency.html) | 电影质感经纪台 · 极黑底色 / 暗房绯红 / 全幅循环视频 HUD |
+| **03. Creator Pop** | [👉 打开独立演示](https://ncm233.github.io/creamate-ai-ui/paper-pop.html) | 多巴胺波普新粗野 · 柠檬酸黄 / 电光粉 / 视差悬浮徽章 |
+| **04. Living Archive** | [👉 打开独立演示](https://ncm233.github.io/creamate-ai-ui/living-archive.html) | 人文长青档案室 · 深松绿 / 陶土铁锈红 / 拱形艺术画框 |
 
 ---
 
